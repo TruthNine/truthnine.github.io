@@ -1,0 +1,102 @@
+/* TruthNine 통합 사이트 — 회사는 로고의 하늘 · 산호 두 색만, 앱마다 자기 세계의 색 */
+:root {
+  --paper: #f6f8fb; --ink: #1c1e2b; --sub: #5d6274; --line: #dfe4ec;
+  --sky: #3fa3d4; --coral: #ef6a63;
+  --serif: "Hahmlet", "Nanum Myeongjo", serif;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--sans); word-break: keep-all; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* 맨 위: 로고만 */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.bar img { height: 40px; display: block; }
+.bar a.mail { font-size: 14px; color: var(--sub); text-decoration: none; }
+.bar a.mail:hover { color: var(--ink); }
+
+/* 첫 화면 머리 */
+.hero { padding: 56px 0 64px; }
+.hero h1 { font: 700 clamp(34px, 6vw, 60px)/1.18 var(--serif); letter-spacing: -0.02em; margin: 0; max-width: 15em; }
+.hero p { margin: 22px 0 0; font-size: 18px; color: var(--sub); max-width: 34em; }
+.hero .nine { display: block; width: 72px; height: 6px; margin-bottom: 28px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--coral), var(--sky)); }
+
+/* 앱 포스터: 왼쪽 글, 오른쪽 그 앱 세계의 그림 */
+.apps { display: grid; gap: 28px; padding-bottom: 80px; }
+.poster { --world: #222; --glow: #fff; position: relative; display: grid; grid-template-columns: 1fr 1.1fr; min-height: 420px;
+  border-radius: 28px; overflow: hidden; background: var(--world); color: #fff; }
+.poster.regression { --world: #1d1235; --glow: #b58cff; }
+.poster.acrossyou { --world: #17192b; --glow: #ffb15e; }
+.poster.mossy { --world: #15281b; --glow: #c9ec8c; }
+/* WDHT만 밝은 세계: 상아색 바탕 + 금색, 글자는 먹색 */
+.poster.wdht { --world: #f3ebdf; --glow: #9a7642; color: var(--ink); }
+.poster.wdht .one { color: #4d4a52; }
+.poster.wdht .btn { background: #2a2524; color: #fff; }
+.poster.wdht .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(42,37,36,.35); }
+.poster.wdht .help { color: #5b5660; }
+.poster.wdht .icon { box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.poster .art { background-size: cover; background-position: center; order: 2; }
+.poster .art::before { content: ""; position: absolute; inset: 0 auto 0 calc(47.6% - 2px); width: 22%;
+  background: linear-gradient(90deg, var(--world), transparent); pointer-events: none; }
+.poster .text { order: 1; position: relative; z-index: 1; padding: 44px 40px; display: flex; flex-direction: column; }
+.poster .icon { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+.poster h2 { font: 700 clamp(26px, 3.4vw, 36px)/1.25 var(--serif); margin: 22px 0 10px; }
+.poster .one { margin: 0; font-size: 17px; color: rgba(255,255,255,.82); max-width: 22em; }
+.poster .quote { margin: 18px 0 0; font: 500 16px/1.6 var(--serif); color: var(--glow); }
+.poster .acts { margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 22px;
+  background: #fff; color: #15161f; font-weight: 600; font-size: 15px; text-decoration: none; }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+.btn.soon { background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); cursor: default; }
+.btn:hover:not(.soon) { filter: brightness(.94); }
+.poster .help { margin-left: 6px; font-size: 14px; color: rgba(255,255,255,.75); }
+
+/* 바닥 */
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--sub); font-size: 14px; }
+footer p { margin: 4px 0; }
+
+/* 지원 페이지 */
+.app-head { --world: #222; --glow: #fff; background: var(--world); color: #fff; }
+.app-head.regression { --world: #1d1235; --glow: #b58cff; }
+.app-head.acrossyou { --world: #17192b; --glow: #ffb15e; }
+.app-head.mossy { --world: #15281b; --glow: #c9ec8c; }
+.app-head.wdht { --world: #f3ebdf; --glow: #9a7642; color: var(--ink); }
+.app-head.wdht p { color: #5b5660; }
+.app-head .wrap { max-width: 720px; display: flex; gap: 22px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.app-head img { width: 88px; height: 88px; border-radius: 22px; flex: 0 0 auto; }
+.app-head h1 { font: 700 clamp(24px, 4vw, 34px)/1.25 var(--serif); margin: 0; }
+.app-head p { margin: 6px 0 0; color: rgba(255,255,255,.78); }
+.app-head .back { display: inline-block; margin-bottom: 8px; font-size: 14px; color: var(--glow); text-decoration: none; }
+.doc { max-width: 720px; padding-top: 12px; padding-bottom: 72px; }
+.doc h2 { font: 700 22px/1.35 var(--serif); margin: 44px 0 12px; }
+.doc h2 small { font: 400 15px var(--sans); color: var(--sub); margin-left: 8px; }
+.mailbox { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 20px 22px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.mailbox a { font-weight: 600; font-size: 18px; color: var(--sky); text-decoration: none; }
+.mailbox p { margin: 0; flex: 1 1 260px; color: var(--sub); font-size: 15px; }
+.doc .en { color: var(--sub); font-size: 15px; }
+details { border-bottom: 1px solid var(--line); }
+details summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; color: var(--sub); font-weight: 400; font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin: 0 0 18px; color: #3a3d4c; }
+.policies { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.policies a { display: block; padding: 14px 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; }
+.policies a span { color: var(--sub); font-size: 14px; margin-left: 6px; }
+.policies a:hover { box-shadow: inset 0 0 0 1.5px var(--sky); }
+
+@media (max-width: 760px) {
+  .poster { grid-template-columns: 1fr; min-height: 0; }
+  .poster .art { order: 0; aspect-ratio: 1188 / 1000; max-height: 300px; }
+  .poster .art::before { display: none; }
+  .poster .text { padding: 28px 24px 30px; }
+  .hero { padding: 28px 0 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero p { animation: rise .7s ease-out both; } .hero p { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+}
