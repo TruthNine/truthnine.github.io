@@ -70,6 +70,8 @@ footer p { margin: 4px 0; }
 .app-head img { width: 88px; height: 88px; border-radius: 22px; flex: 0 0 auto; }
 .app-head h1 { font: 700 clamp(24px, 4vw, 34px)/1.25 var(--serif); margin: 0; }
 .app-head p { margin: 6px 0 0; color: rgba(255,255,255,.78); }
+.app-head .store { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.app-head .btn { height: 38px; padding: 0 16px; font-size: 14px; }
 .app-head .back { display: inline-block; margin-bottom: 8px; font-size: 14px; color: var(--glow); text-decoration: none; }
 .doc { max-width: 720px; padding-top: 12px; padding-bottom: 72px; }
 .doc h2 { font: 700 22px/1.35 var(--serif); margin: 44px 0 12px; }
